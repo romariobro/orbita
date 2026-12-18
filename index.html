@@ -17,7 +17,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Орбита-П — огнезащита металлических, бетонных и деревянных конструкций по России. Москва и Пенза. Проекты, лицензия МЧС и расчёт стоимости.">
   <title>Огнезащита конструкций по России — Орбита-П</title>
-  <link rel="stylesheet" href="assets/home/style.css">
+  <link rel="stylesheet" href="assets/home/style.css?v=projects1">
 <link rel="canonical" href="https://orbita01.ru/">
 </head>
 <body id="home">
@@ -60,6 +60,15 @@
 <article><svg viewBox="0 0 64 60"><path fill="#ffcb50" d="M4 21 36 5l23 10-32 16z"/><path d="M4 21 36 5l23 10v23L27 54 4 44zM4 21l23 10 32-16M27 31v23M32 34l22-11M32 45q7-8 13-8l10-6M13 22l23-11M20 26l24-12"/><ellipse cx="16" cy="37" rx="7" ry="9" transform="rotate(-32 16 37)"/><path d="M16 34q6 5 1 6l-3-4"/></svg>
 <h3>Дерево</h3><p>Стропила, обрешётка и деревянные балки в чердачных помещениях.</p></article>
 </div></section>
+<section class="wrap portfolio" aria-labelledby="work-title">
+<div class="tag">03 / Проекты</div>
+<div class="line"><h2 id="work-title">Наши объекты</h2><a href="proekty/index.html">Все 11 фото ↗</a></div>
+<div class="shots">
+<button data-shot><img loading="lazy" src="assets/projects/orbita01_04.jpg" alt="">Производственный цех</button>
+<button data-shot><img loading="lazy" src="assets/projects/orbita01_05.jpg" alt="">Стальной каркас здания</button>
+<button data-shot><img loading="lazy" src="assets/projects/orbita01_08.jpg" alt="">Спортивный зал</button>
+</div>
+</section>
 <section id="estimate"><div class="wrap line"><div><div class="tag">Заявка на расчёт</div><h2>Узнайте стоимость работ</h2>
 <p>Позвоните, чтобы обсудить объект, или приложите техническое задание к письму. Для расчёта укажите город, материал и площадь конструкций.</p></div>
 <div class="email"><a class="cta call" href="tel:+79273774001">Позвонить</a><a class="cta" href="mailto:orbitap@bk.ru?subject=Расчёт%20огнезащиты&amp;body=Город%3A%20%0AКонструкции%3A%20%0AПлощадь%3A%20%0AКонтакт%20для%20ответа%3A%20">Отправить техническое задание <svg><use href="#arrow"/></svg></a><span>orbitap@bk.ru</span></div>
@@ -107,5 +116,23 @@ const el=id=>document.getElementById(id), modal=document.querySelector('dialog')
 document.querySelectorAll('[data-license]').forEach(btn=>btn.onclick=()=>modal.showModal())
 modal.onclick=e=>{if(e.target===modal && !modal.matches(':hover'))modal.close()}
 
-</script></body>
+</script><dialog id="viewer" aria-labelledby="shot-label"><form method="dialog" class="line"><button type="button" data-step="-1" aria-label="Назад">←</button><span id="shot-label" aria-live="polite"></span><button type="button" data-step="1" aria-label="Вперёд">→</button><button aria-label="Закрыть">×</button></form><img alt=""></dialog>
+<script>
+const viewer=el('viewer'), shots=Array.from(document.querySelectorAll('[data-shot]'))
+let current=0
+function showShot(index){
+ current=(index+shots.length)%shots.length
+ const shot=shots[current]
+ viewer.querySelector('img').src=shot.querySelector('img').src
+ el('shot-label').textContent=shot.textContent
+}
+shots.forEach((button,i)=>button.onclick=()=>{showShot(i); viewer.showModal()})
+viewer.querySelectorAll('[data-step]').forEach(button=>button.onclick=()=>showShot(current+Number(button.dataset.step)))
+viewer.onkeydown=e=>{
+ if(e.key==='ArrowRight')showShot(current+1)
+ if(e.key==='ArrowLeft')showShot(current-1)
+}
+viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
+</script>
+</body>
 </html>

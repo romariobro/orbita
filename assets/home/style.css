@@ -132,3 +132,27 @@ dialog{padding:16px}
 }
 @media(max-width:370px){.frames{grid-template-columns:1fr}.frames article{padding:16px}.frames img{height:125px}.frames h3{font-size:18px}.phone svg{display:none}}
 
+
+.portfolio{padding-bottom:56px}
+.portfolio .line{margin:16px 0 24px}
+.portfolio h2{margin:0}
+.portfolio a{color:#174467;font-weight:bold;white-space:nowrap}
+.portfolio a:hover{text-decoration:underline}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.shots button{text-align:left;font-weight:bold;cursor:zoom-in}
+.shots img{display:block;width:100%;aspect-ratio:1.72;object-fit:cover;border-radius:3px;margin-bottom:12px}
+.shots button:hover img{filter:brightness(.9)}
+#viewer{width:min(94vw,1040px);padding:0;background:#102b3e;color:white;border-radius:5px}
+#viewer form{padding:6px 12px;gap:5px}
+#viewer button{flex:none;height:44px;font-size:25px}
+#viewer span{flex:1;text-align:center}
+#viewer img{display:block;width:100%;height:72vh;object-fit:contain;background:#091d2b}
+@media(max-width:700px){
+.portfolio{padding-bottom:36px}
+.portfolio h2{font-size:clamp(21px,6vw,30px)}
+.portfolio a{font-size:13px}
+.portfolio .line{gap:5px;margin-bottom:16px}
+.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px}
+.shots button{flex:0 0 84%;scroll-snap-align:start;font-size:15px}
+#viewer span{font-size:14px}
+}
